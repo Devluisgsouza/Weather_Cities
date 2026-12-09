@@ -1,0 +1,18 @@
+# dependências
+node_modules/
+
+# build do Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# variáveis de ambiente (a chave da API nunca vai para o git)
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# esboços do brainstorming
+.superpowers/

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-    <a href="https://weathercitypage.netlify.app/">🌐 Live Demo</a>
+    🌐 Live Demo: em breve na Vercel
 </p>
 
 ---
@@ -18,7 +18,7 @@
 
 - 🔎 Search the weather by city name (button or `Enter`)
 - 🏙️ Quick-pick **popular cities** grouped by continent (Americas, Europe, Asia, Others)
-- 🌡️ Real-time temperature, humidity and wind speed
+- 🌡️ Real-time temperature, humidity and wind speed (km/h)
 - 🏳️ Country flag of the searched city
 - 🌥️ Weather description with matching icon
 - 🎨 Dynamic background and animated orbs based on current conditions
@@ -27,10 +27,11 @@
 
 ## 🛠️ Technologies
 
-- **HTML5**
-- **CSS3** (custom properties, glassmorphism, responsive design)
-- **JavaScript** (ES6+, async/await, Fetch API)
-- **Google Fonts** — DM Sans & DM Serif Display
+- **Next.js** (App Router) + **React** + **TypeScript**
+- **CSS** (custom properties, glassmorphism, responsive design)
+- **Zod** — validação da busca e da resposta da API
+- **Vitest** — testes das regras (conversão do vento, tema por clima, erros da API)
+- **next/font** — DM Sans & DM Serif Display
 
 ## 🔌 APIs
 
@@ -53,34 +54,51 @@
 
 ## 🚀 Getting Started
 
-1. Clone the repository:
+1. Clone o repositório e instale as dependências:
    ```bash
    git clone https://github.com/Devluisgsouza/Weather_Cities.git
-   ```
-2. Open the project folder:
-   ```bash
    cd Weather_Cities
+   pnpm install
    ```
-3. Open `index.html` in your browser.
+2. Configure a chave do OpenWeatherMap em `.env.local` (veja `.env.example`):
+   ```bash
+   OPENWEATHER_API_KEY=sua_chave
+   ```
+   Com o projeto ligado à Vercel, `vercel env pull .env.local` traz a chave cadastrada lá.
+3. Rode em desenvolvimento:
+   ```bash
+   pnpm dev
+   ```
 
-> 💡 The project uses a free OpenWeatherMap API key. To use your own, replace the `apiKey` value in `js/scripts.js`.
+Outros comandos: `pnpm build`, `pnpm test`, `pnpm typecheck`, `pnpm lint`.
+
+> 🔐 A chave fica só no servidor: o navegador chama `/api/clima?cidade=...`, que consulta o OpenWeatherMap. A chave antiga que ficava em `js/scripts.js` continua no histórico do git — gere uma nova.
+
+## ▲ Deploy na Vercel
+
+Importe o repositório na Vercel (detecta Next.js sozinho) e cadastre `OPENWEATHER_API_KEY` em *Settings → Environment Variables*.
 
 ## 📁 Project Structure
 
 ```
 Weather_Cities/
-├── css/
-│   └── styles.css      # Styles & responsive layout
-├── js/
-│   └── scripts.js      # Fetch logic, dynamic theme & interactions
-├── images/             # Preview screenshots
-├── public/             # Favicon / assets
-└── index.html
+├── app/
+│   ├── api/clima/route.ts  # Rota do servidor que consulta o OpenWeatherMap
+│   ├── layout.tsx          # Fontes, metadados e PWA
+│   ├── manifest.ts         # Manifest do PWA
+│   ├── page.tsx
+│   └── globals.css         # Estilos e layout responsivo
+├── components/             # WeatherApp, CardClima, CidadesPopulares
+├── lib/
+│   ├── cidades.ts          # Cidades populares por continente
+│   └── clima/              # Tipos, conversões, cliente e acesso à API
+├── public/                 # Ícones e favicon
+└── images/                 # Prints do README
 ```
 
 ## 🌐 Link
 
-- [WEATHER CITY](https://weathercitypage.netlify.app/)
+- Em breve na Vercel
 
 ## 📄 License
 
