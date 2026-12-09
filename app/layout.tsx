@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { SITE } from "@/lib/conteudo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -19,8 +20,21 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Weather City",
-  description: "Informações meteorológicas em tempo real",
+  metadataBase: new URL(SITE.url),
+  title: `${SITE.nome} — o clima de qualquer cidade num globo 3D`,
+  description: SITE.descricaoLonga,
+  applicationName: SITE.nome,
+  keywords: ["clima", "tempo", "previsão", "temperatura", "umidade", "vento", "globo 3D"],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: SITE.nome,
+    title: `${SITE.nome} — o clima de qualquer cidade num globo 3D`,
+    description: SITE.descricaoLonga,
+  },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/" },
   icons: {
     icon: "/clima.png",
     apple: "/apple-touch-icon.png",

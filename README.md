@@ -12,22 +12,26 @@
 
 ## 📕 About
 
-**WEATHER CITY** is a web application that lets you search for any city and instantly see its current weather conditions. The background and ambient orbs adapt to the current weather (clear, cloudy, rain, storm, snow, mist), giving a more immersive experience.
+**WEATHER CITY** mostra o clima atual de qualquer cidade do mundo num globo 3D de pontos. Ao buscar, o globo gira até a cidade e a atmosfera ganha o tempo que está fazendo lá (chuva, neve, nuvens, relâmpagos, névoa). Abaixo, uma jornada guiada pelo scroll explica cada fenômeno por trás dos números.
 
 ## ✨ Features
 
-- 🔎 Search the weather by city name (button or `Enter`)
-- 🏙️ Quick-pick **popular cities** grouped by continent (Americas, Europe, Asia, Others)
-- 🌡️ Real-time temperature, humidity and wind speed (km/h)
-- 🏳️ Country flag of the searched city
-- 🌥️ Weather description with matching icon
-- 🎨 Dynamic background and animated orbs based on current conditions
-- ⏳ Loading and error states for clear feedback
-- 📱 Responsive layout for mobile and desktop
+- 🔎 Busca por cidade (botão ou `Enter`; aceita código do país, ex.: `Paris, FR`)
+- 🌍 Globo 3D de pontos que gira até a cidade buscada; arraste para girar
+- 🌧️ Atmosfera com o clima real: chuva, tempestade, neve, nuvens e névoa
+- 🏙️ Cidades populares por continente (Américas, Europa, Ásia, Outros)
+- 🌡️ Temperatura, sensação térmica, mínima/máxima, umidade, vento (km/h) e hora local
+- 🧭 Jornada 3D em 6 etapas: temperatura, umidade, vento, chuva, neve/névoa e sua cidade
+- ❓ Como funciona, FAQ e fontes oficiais no rodapé
+- 🎨 Tema, fundo e barra do navegador mudam conforme o clima
+- ♿ Teclado, foco visível e modo de movimento reduzido
+- 📱 Responsivo, com 3D mais leve no celular; PWA (adicionar à tela de início)
 
 ## 🛠️ Technologies
 
 - **Next.js** (App Router) + **React** + **TypeScript**
+- **Three.js** via **React Three Fiber** — globo de pontos e efeitos do clima (carregado só no navegador)
+- **GSAP ScrollTrigger** + **Lenis** — jornada guiada pelo scroll e rolagem suave
 - **CSS** (custom properties, glassmorphism, responsive design)
 - **Zod** — validação da busca e da resposta da API
 - **Vitest** — testes das regras (conversão do vento, tema por clima, erros da API)
@@ -83,17 +87,23 @@ Importe o repositório na Vercel (detecta Next.js sozinho) e cadastre `OPENWEATH
 ```
 Weather_Cities/
 ├── app/
-│   ├── api/clima/route.ts  # Rota do servidor que consulta o OpenWeatherMap
-│   ├── layout.tsx          # Fontes, metadados e PWA
-│   ├── manifest.ts         # Manifest do PWA
-│   ├── page.tsx
-│   └── globals.css         # Estilos e layout responsivo
-├── components/             # WeatherApp, CardClima, CidadesPopulares
+│   ├── api/clima/route.ts   # Rota do servidor que consulta o OpenWeatherMap
+│   ├── layout.tsx           # Fontes, metadados, SEO e PWA
+│   ├── opengraph-image.tsx  # Imagem de compartilhamento
+│   ├── page.tsx             # Página (hero, jornada, como funciona, FAQ, rodapé)
+│   └── globals.css          # Tokens, vidro, layout e responsivo
+├── components/
+│   ├── cena/                # Canvas 3D: globo, atmosfera, chuva, neve, nuvens, vento, névoa
+│   ├── efeitos/             # Rolagem suave, revelação, botões magnéticos, inclinação
+│   └── ...                  # Cabeçalho, WeatherApp (hero), CardClima, Jornada, Seções
 ├── lib/
-│   ├── cidades.ts          # Cidades populares por continente
-│   └── clima/              # Tipos, conversões, cliente e acesso à API
-├── public/                 # Ícones e favicon
-└── images/                 # Prints do README
+│   ├── conteudo.ts          # TEXTOS DO SITE: navegação, etapas, FAQ, fontes, crédito
+│   ├── cidades.ts           # Cidades populares (nome, busca, coordenadas)
+│   ├── cena/                # Estado da cena e intensidade dos efeitos
+│   └── clima/               # API, conversões, globo (geo), hora local
+├── scripts/gerar-pontos-globo.mjs  # Gera public/globo-pontos.json (pnpm gerar:globo)
+├── docs/                    # Spec, plano e referências do conteúdo
+└── public/                  # Ícones e pontos do globo
 ```
 
 ## 🌐 Link

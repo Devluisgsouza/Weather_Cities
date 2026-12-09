@@ -19,6 +19,9 @@ export type Clima = {
   ventoKmh: number;
   /** Deslocamento do fuso da cidade em relação ao UTC, em segundos. */
   fusoSegundos: number;
+  /** Coordenadas da cidade, para o globo girar até ela. */
+  lat: number;
+  lon: number;
 };
 
 export type CodigoErroClima =

@@ -14,19 +14,21 @@ export function CidadesPopulares({ continentes, selecionada, onEscolher }: Props
   const grupo = continentes.find((c) => c.id === ativo) ?? continentes[0];
 
   return (
-    <section className="cities-section" aria-labelledby="titulo-cidades">
-      <div className="cities-header">
-        <h2 className="cities-title" id="titulo-cidades">
+    <section className="vidro cidades" aria-labelledby="titulo-cidades">
+      <div className="cidades-topo">
+        <h2 className="rotulo" id="titulo-cidades">
           Cidades populares
         </h2>
-        <div className="continent-tabs" role="tablist" aria-label="Continentes">
+        <div className="abas" role="tablist" aria-label="Continentes">
           {continentes.map((c) => (
             <button
               key={c.id}
+              id={`aba-${c.id}`}
               type="button"
               role="tab"
               aria-selected={c.id === ativo}
-              className={`tab-btn${c.id === ativo ? " active" : ""}`}
+              aria-controls="painel-cidades"
+              className={`aba${c.id === ativo ? " ativa" : ""}`}
               onClick={() => setAtivo(c.id)}
             >
               {c.rotulo}
@@ -35,19 +37,18 @@ export function CidadesPopulares({ continentes, selecionada, onEscolher }: Props
         </div>
       </div>
 
-      <div className="cities-grid">
-        <div className="continent-group active" role="tabpanel" key={grupo.id}>
-          {grupo.cidades.map((cidade) => (
-            <button
-              key={cidade.busca}
-              type="button"
-              className={`city-chip${selecionada === cidade.busca ? " selected" : ""}`}
-              onClick={() => onEscolher(cidade)}
-            >
-              <span aria-hidden="true">{cidade.emoji}</span> {cidade.nome}
-            </button>
-          ))}
-        </div>
+      <div className="chips" id="painel-cidades" role="tabpanel" aria-labelledby={`aba-${grupo.id}`} key={grupo.id}>
+        {grupo.cidades.map((cidade) => (
+          <button
+            key={cidade.busca}
+            type="button"
+            className={`chip${selecionada === cidade.busca ? " selecionado" : ""}`}
+            aria-pressed={selecionada === cidade.busca}
+            onClick={() => onEscolher(cidade)}
+          >
+            <span aria-hidden="true">{cidade.emoji}</span> {cidade.nome}
+          </button>
+        ))}
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ const { buscarClima, normalizar, ErroClima } = await import("./openweather");
 
 const respostaLondres = {
   name: "London",
+  coord: { lat: 51.51, lon: -0.13 },
   timezone: 0,
   sys: { country: "GB" },
   main: { temp: 11.6, feels_like: 10.2, temp_min: 10.4, temp_max: 12.9, humidity: 87 },
@@ -27,6 +28,8 @@ describe("normalizar", () => {
       umidade: 87,
       ventoKmh: 18,
       fusoSegundos: 0,
+      lat: 51.51,
+      lon: -0.13,
     });
   });
 

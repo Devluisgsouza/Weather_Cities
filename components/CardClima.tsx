@@ -1,76 +1,87 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ehNoite, horaLocal } from "@/lib/clima/hora";
 import type { Clima } from "@/lib/clima/tipos";
+import { useInclinacao } from "./efeitos/interacoes";
+
+/** Hora local da cidade, atualizada a cada 30 s (calculada no navegador). */
+function useAgora() {
+  const [agora, setAgora] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setAgora(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return agora;
+}
 
 export function CardClima({ clima }: { clima: Clima }) {
+  const card = useRef<HTMLElement>(null);
+  useInclinacao(card, 4);
+  const agora = useAgora();
+  const noite = ehNoite(clima.icone);
+
   return (
-    <article className="weather-card visible">
-      <div className="location-row">
-        <div className="location-left">
-          <div className="location-dot" aria-hidden="true" />
-          <h2 className="city-name">{clima.cidade}</h2>
+    <article ref={card} className="vidro card-clima" aria-label={`Clima em ${clima.cidade}`}>
+      <div className="card-topo">
+        <div className="card-local">
+          <span className="ponto-vivo" aria-hidden="true" />
+          <h2 className="card-cidade">{clima.cidade}</h2>
+          {clima.pais && (
+            <Image
+              src={`https://flagsapi.com/${clima.pais}/shiny/64.png`}
+              alt={`Bandeira (${clima.pais})`}
+              width={28}
+              height={28}
+              className="card-bandeira"
+              unoptimized
+            />
+          )}
         </div>
-        {clima.pais && (
+        <p className="card-hora">
+          {noite ? "Noite" : "Dia"} · {horaLocal(agora, clima.fusoSegundos)} hora local
+        </p>
+      </div>
+
+      <div className="card-temperatura">
+        <p className="card-graus">
+          {clima.temperatura}
+          <span className="card-unidade">°C</span>
+        </p>
+        {clima.icone && (
           <Image
-            src={`https://flagsapi.com/${clima.pais}/shiny/64.png`}
-            alt={`Bandeira do país (${clima.pais})`}
-            width={32}
-            height={32}
-            className="country-flag"
+            src={`https://openweathermap.org/img/wn/${clima.icone}@2x.png`}
+            alt=""
+            width={72}
+            height={72}
+            className="card-icone"
             unoptimized
           />
         )}
       </div>
+      <p className="card-descricao">{clima.descricao}</p>
 
-      <div className="temp-section">
-        <div className="temp-main">
-          <div className="temp-value">{clima.temperatura}</div>
-          <div className="temp-unit">°C</div>
+      <dl className="card-dados">
+        <div className="dado">
+          <dt>Sensação</dt>
+          <dd>{clima.sensacao}°C</dd>
         </div>
-        {clima.icone && (
-          <div className="weather-icon-wrap">
-            <Image
-              src={`https://openweathermap.org/img/wn/${clima.icone}@2x.png`}
-              alt={clima.descricao || "Condição climática"}
-              width={64}
-              height={64}
-              unoptimized
-            />
-          </div>
-        )}
-      </div>
-
-      <div className="desc-row">
-        <p className="desc-text">{clima.descricao}</p>
-      </div>
-
-      <div className="divider" />
-
-      <div className="stats-row">
-        <div className="stat-card">
-          <div className="stat-icon humidity" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" strokeWidth="2" strokeLinecap="round">
-              <path d="M12 2L7 12a5 5 0 0010 0L12 2z" />
-            </svg>
-          </div>
-          <div>
-            <div className="stat-label">Umidade</div>
-            <div className="stat-value">{clima.umidade}%</div>
-          </div>
+        <div className="dado">
+          <dt>Mín · Máx</dt>
+          <dd>
+            {clima.minima}° · {clima.maxima}°
+          </dd>
         </div>
-        <div className="stat-card">
-          <div className="stat-icon wind" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#81d4fa" strokeWidth="2" strokeLinecap="round">
-              <path d="M9.59 4.59A2 2 0 1111 8H2" />
-              <path d="M12.42 19.42A2 2 0 1014 16H2" />
-              <path d="M8 11.99h12a4 4 0 010 8" />
-            </svg>
-          </div>
-          <div>
-            <div className="stat-label">Vento</div>
-            <div className="stat-value">{clima.ventoKmh} km/h</div>
-          </div>
+        <div className="dado">
+          <dt>Umidade</dt>
+          <dd>{clima.umidade}%</dd>
         </div>
-      </div>
+        <div className="dado">
+          <dt>Vento</dt>
+          <dd>{clima.ventoKmh} km/h</dd>
+        </div>
+      </dl>
     </article>
   );
 }

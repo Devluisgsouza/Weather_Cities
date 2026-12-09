@@ -6,6 +6,7 @@ import type { Clima, CodigoErroClima } from "./tipos";
 // Só os campos que usamos; o resto da resposta é ignorado.
 const respostaOpenWeather = z.object({
   name: z.string().default(""),
+  coord: z.object({ lat: z.number(), lon: z.number() }),
   timezone: z.number().default(0),
   sys: z.object({ country: z.string().optional() }).default({}),
   main: z.object({
@@ -48,6 +49,8 @@ export function normalizar(dados: unknown): Clima {
     umidade: d.main.humidity,
     ventoKmh: msParaKmh(d.wind.speed),
     fusoSegundos: d.timezone,
+    lat: d.coord.lat,
+    lon: d.coord.lon,
   };
 }
 
